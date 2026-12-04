@@ -104,8 +104,8 @@
 
             <tbody>
             <tr th:each="compte : ${comptes}">
-                <td th:text="${compte.idCompte}"></td>
-                <td th:text="${compte.numeroCompte}"></td>
+                <td th:text="${compte.id}"></td>
+                <td th:text="${compte.numCompte}"></td>
                 <td class="balance"
                     th:text="${#numbers.formatDecimal(compte.solde, 1, 2)}">
                 </td>
