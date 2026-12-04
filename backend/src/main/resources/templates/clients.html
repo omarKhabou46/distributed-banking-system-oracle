@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des clients</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .back {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        h1 {
+            margin: 25px 0;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            background: white;
+            border-radius: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #172554;
+            color: white;
+        }
+
+        .badge {
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .count {
+            color: #64748b;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a class="back" th:href="@{/}">← Retour au tableau de bord</a>
+
+    <h1>Gestion des clients</h1>
+
+    <p class="count">
+        Nombre de clients :
+        <strong th:text="${#lists.size(clients)}">0</strong>
+    </p>
+
+    <div class="table-container">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Email</th>
+                <th>ID Agence</th>
+                <th>Site source</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="client : ${clients}">
+                <td th:text="${client.idClient}"></td>
+                <td th:text="${client.nom}"></td>
+                <td th:text="${client.prenom}"></td>
+                <td th:text="${client.email}"></td>
+                <td th:text="${client.idAgence}"></td>
+                <td>
+                    <span class="badge"
+                          th:text="${client.siteSource}">
+                    </span>
+                </td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(clients)}">
+                <td colspan="6">Aucun client trouvé.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>
