@@ -1,0 +1,17 @@
+services:
+  oracle-marrakech:
+    image: oracle/database:19.3.0-ee
+    container_name: oracle-marrakech
+    restart: unless-stopped
+    ports:
+      - "1522:1521"
+    environment:
+      ORACLE_SID: ORCLMARR
+      ORACLE_PDB: MARRAKECHPDB
+      ORACLE_PWD: ${ORACLE_PASSWORD}
+    volumes:
+      - oracle-marrakech-data:/opt/oracle/oradata
+    shm_size: 1g
+
+volumes:
+  oracle-marrakech-data:

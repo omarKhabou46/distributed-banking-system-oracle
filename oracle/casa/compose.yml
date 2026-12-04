@@ -1,0 +1,21 @@
+services:
+
+  oracle-casa:
+    image: oracle/database:19.3.0-ee
+    container_name: oracle-casa
+
+    restart: unless-stopped
+
+    ports:
+      - "1521:1521"
+
+    environment:
+      ORACLE_PWD: ${ORACLE_PASSWORD}
+
+    volumes:
+      - oracle-casa-data:/opt/oracle/oradata
+
+    shm_size: 1g
+
+volumes:
+  oracle-casa-data:
