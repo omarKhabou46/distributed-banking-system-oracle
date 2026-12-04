@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distributed Banking System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 40px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            font-size: 28px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #00000010;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #1d4ed8;
+        }
+
+        .card p {
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Distributed Banking System</h1>
+</header>
+
+<main>
+    <section class="welcome">
+        <h2>Bienvenue sur votre plateforme bancaire</h2>
+        <p>Gestion centralisée des opérations des agences bancaires.</p>
+    </section>
+
+    <section class="cards">
+        <article class="card">
+            <a th:href="@{agences}"><h3>Agences</h3></a>
+            <p>Consulter les agences Casablanca et Marrakech.</p>
+        </article>
+
+        <article class="card">
+            <a th:href="@{clients}"><h3>Clients</h3></a>
+            <p>Consulter les clients des différentes agences.</p>
+        </article>
+
+        <article class="card">
+            <a th:href="@{comptes}"><h3>Comptes</h3></a>
+            <p>Consulter les comptes et leurs soldes.</p>
+        </article>
+
+        <article class="card">
+            <a th:href="@{virements}"><h3>Virements</h3></a>
+            <p>Effectuer des virements entre les agences.</p>
+        </article>
+    </section>
+</main>
+
+</body>
+</html>

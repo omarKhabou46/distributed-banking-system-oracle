@@ -16,9 +16,9 @@ public class OperationController {
     private final OperationService operationService;
 
     @PostMapping("/virement")
-    public ResponseEntity<Void> effectuerVirement(VirementDTO virementDTO) {
+    public ResponseEntity<String> effectuerVirement(VirementDTO virementDTO) {
         operationService.effectuerVirement(virementDTO);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.ok("Virement effectué avec succès.");
     }
 
 }

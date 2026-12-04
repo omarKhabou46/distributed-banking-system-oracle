@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Virement bancaire</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+        }
+
+        .back {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            margin-top: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px #00000010;
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #172554;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 7px;
+            background: #1d4ed8;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e40af;
+        }
+
+        .success, .error {
+            padding: 13px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .info {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a class="back" th:href="@{/}">
+        ← Retour au tableau de bord
+    </a>
+
+    <div class="card">
+
+        <h1>Effectuer un virement</h1>
+
+        <p>Transfert entre les agences bancaires Casablanca et Marrakech.</p>
+
+        <div th:if="${success}"
+             class="success"
+             th:text="${success}">
+        </div>
+
+        <div th:if="${error}"
+             class="error"
+             th:text="${error}">
+        </div>
+
+        <form th:action="@{/virements}"
+              th:object="${virement}"
+              method="post">
+
+            <div class="form-group">
+                <label for="source">Compte source</label>
+                <input
+                        type="text"
+                        id="source"
+                        th:field="*{compteSource}"
+                        placeholder="Exemple : CASA-001"
+                        required>
+            </div>
+
+            <div class="form-group">
+                <label for="destination">Compte destination</label>
+                <input
+                        type="text"
+                        id="destination"
+                        th:field="*{compteDestination}"
+                        placeholder="Exemple : MARR-001"
+                        required>
+            </div>
+
+            <div class="form-group">
+                <label for="montant">Montant (MAD)</label>
+                <input
+                        type="number"
+                        id="montant"
+                        th:field="*{montant}"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Exemple : 500"
+                        required>
+            </div>
+
+            <button type="submit">
+                Confirmer le virement
+            </button>
+
+        </form>
+
+        <p class="info">
+            Le virement est exécuté par la procédure PL/SQL
+            EFFECTUER_VIREMENT sur Oracle Database.
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>
