@@ -1,6 +1,14 @@
 # Système Bancaire Distribué avec Oracle Database
 
-\<p align="center">   \*\*Conception et réalisation d'un système bancaire multi-agences\*\*   \<br/>   Projet académique — Module Oracle Database \</p>
+**Conception et réalisation d'un système bancaire multi-agences**
+
+**Projet académique — Module Oracle Database**
+
+### Réalisé par
+
+- **KICH Yassin**
+- **KHABOU Omar**
+- **NABGHA Abd Latif**
 
 ---
 
@@ -62,11 +70,11 @@ L'enjeu est de garantir la cohérence des soldes et la fiabilité de l'opératio
 
 Le projet repose sur les technologies suivantes :
 
-| Technologie     | Rôle                                      |
-| --------------- | ----------------------------------------- |
+| Technologie | Rôle |
+|---|---|
 | Oracle Database | Stockage et gestion des données bancaires |
-| Spring Boot     | Développement de l'application backend    |
-| Java            | Langage de programmation du backend       |
+| Spring Boot | Développement de l'application backend |
+| Java | Langage de programmation du backend |
 
 ### Organisation logique
 
@@ -97,16 +105,6 @@ La présentation du projet s'articule autour des étapes suivantes :
 4. Démonstration de la consultation des données des deux agences.
 5. Démonstration d'un virement entre deux agences.
 6. Vérification de la cohérence des données après l'opération.
-
-## 7. Équipe du projet
-
-Projet réalisé en équipe par :
-
-| Nom et prénom    |
-| ---------------- |
-| KICH Yassin      |
-| KHABOU Omar      |
-| NABGHA Abd Latif |
 
 ---
 
