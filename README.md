@@ -16,12 +16,6 @@ Chaque agence possède sa propre base Oracle. Spring Boot permet la gestion des 
 
 <img src="./imgs/img.png" alt="Présentation générale du projet">
 
-### Réalisé par
-
-- KICH Yassin
-- KHABOU Omar
-- NABGHA Abd Latif
-
 ## 2. Technologies
 
 | Technologie | Utilisation |
