@@ -1,117 +1,59 @@
 # Système Bancaire Distribué avec Oracle Database
 
-**Conception et réalisation d'un système bancaire multi-agences**
-
 **Projet académique — Module Oracle Database**
 
 ### Réalisé par
 
-- **KICH Yassin**
-- **KHABOU Omar**
-- **NABGHA Abd Latif**
+- KICH Yassin
+- KHABOU Omar
+- NABGHA Abd Latif
 
----
+## 1. Présentation
 
-## 1. Présentation du projet
+Ce projet réalise un système bancaire distribué pour les agences de Casablanca et Marrakech.
 
-Ce projet consiste à concevoir et à développer un **système de gestion bancaire distribué**, basé sur Oracle Database et Spring Boot.
+Chaque agence possède sa propre base Oracle. Spring Boot permet la gestion des données et des opérations bancaires.
 
-Il s'inscrit dans le contexte d'une banque disposant de plusieurs agences réparties dans différentes villes. Chaque agence possède ses propres clients et comptes bancaires, tout en devant pouvoir échanger des informations avec les autres agences.
+<img src="./imgs/img.png" alt="Présentation générale du projet">
 
-L'objectif principal est de mettre en place un système permettant de gérer les données de plusieurs agences réparties sur des bases de données indépendantes, tout en assurant la cohérence des opérations bancaires entre elles.
+### Réalisé par
 
-Pour illustrer cette architecture, nous avons retenu deux agences :
+- KICH Yassin
+- KHABOU Omar
+- NABGHA Abd Latif
 
-- **Agence de Casablanca**
-- **Agence de Marrakech**
+## 2. Technologies
 
-Le projet met ainsi en pratique les concepts liés aux bases de données distribuées dans l'environnement Oracle Database.
-
-## 2. Contexte et problématique
-
-### Contexte
-
-Dans une organisation bancaire composée de plusieurs agences, les données peuvent être réparties géographiquement afin de permettre à chaque agence de gérer ses propres opérations et ses clients.
-
-Cependant, cette répartition soulève plusieurs défis, notamment lorsqu'une opération implique des données provenant de plusieurs agences.
-
-<img src="./imgs/img.png" alt="">
-
-### Problématique
-
-**Comment répartir les données bancaires sur plusieurs bases de données Oracle indépendantes, tout en permettant leur consultation à distance et en garantissant la cohérence des opérations bancaires entre les différentes agences ?**
-
-Cette problématique soulève deux enjeux essentiels :
-
-- **L'accès aux données distribuées :** permettre à une agence de consulter les informations gérées par une autre agence.
-- **La cohérence des transactions :** garantir qu'un virement entre deux agences ne provoque pas d'incohérence dans les soldes des comptes concernés.
-
-## 3. Solution proposée
-
-Pour répondre à cette problématique, nous avons développé une solution bancaire distribuée reposant sur deux agences, Casablanca et Marrakech, chacune disposant de sa propre base de données Oracle.
-
-L'application utilise Spring Boot pour exposer les fonctionnalités de gestion bancaire et permettre les interactions avec les bases de données.
-
-La solution vise à offrir deux fonctionnalités principales :
-
-### 3.1. Consultation des données inter-agences
-
-Le système permet de consulter les informations bancaires des deux agences, même lorsque les données sont réparties sur des bases de données distinctes.
-
-Cette fonctionnalité permet de dépasser les limites d'une gestion centralisée des informations et de faciliter l'accès aux données.
-
-### 3.2. Virements entre agences
-
-Le système permet d'effectuer des virements entre des comptes appartenant à deux agences différentes.
-
-Lorsqu'un client souhaite transférer de l'argent d'un compte situé à Casablanca vers un compte situé à Marrakech, l'opération doit prendre en compte les deux bases de données concernées.
-
-L'enjeu est de garantir la cohérence des soldes et la fiabilité de l'opération bancaire.
-<img src="./imgs/img_2.png">
-## 4. Architecture et technologies
-
-Le projet repose sur les technologies suivantes :
-
-| Technologie | Rôle |
+| Technologie | Utilisation |
 |---|---|
-| Oracle Database | Stockage et gestion des données bancaires |
-| Spring Boot | Développement de l'application backend |
-| Java | Langage de programmation du backend |
+| Oracle Database | Stockage des données |
+| Spring Boot | Application backend |
+| Java | Développement |
 
-<img src="./imgs/img_1.png">
+## 3. Objectifs
 
-### Organisation logique
+Permettre aux agences :
 
-Le système est organisé autour de deux agences indépendantes :
+- de consulter les données inter-agences ;
+- d'effectuer des virements entre Casablanca et Marrakech ;
+- de préserver la cohérence des soldes.
 
-- **Casablanca :** gestion des données de ses clients et de leurs comptes.
-- **Marrakech :** gestion des données de ses clients et de leurs comptes.
+## 4. Architecture logique
 
-Ces deux environnements doivent pouvoir collaborer pour permettre les consultations et les opérations inter-agences.
+<img src="./imgs/img_1.png" alt="Architecture du système">
 
-## 5. Objectifs pédagogiques
+L'application Spring Boot centralise les demandes bancaires et communique avec les bases Oracle de chaque agence.
 
-Ce projet a pour objectif de mettre en pratique plusieurs notions étudiées dans le cadre du module Oracle Database :
+## 5. Virement inter-agences
 
-- La conception d'une architecture de bases de données distribuées.
-- La gestion de données réparties sur plusieurs bases Oracle.
-- L'accès aux données entre différentes agences.
-- La gestion des opérations bancaires impliquant plusieurs bases de données.
-- La cohérence et la fiabilité des transactions dans un environnement distribué.
+<img src="./imgs/img_2.png" alt="Virement entre Casablanca et Marrakech">
 
-## 6. Démonstration du projet
+Lors d'un virement, Spring Boot retire le montant du compte source à Casablanca et l'ajoute au compte destinataire à Marrakech. L'objectif est de garantir la cohérence des deux opérations.
 
-La présentation du projet s'articule autour des étapes suivantes :
+## 6. Démonstration
 
-1. Présentation du contexte bancaire et de la problématique.
-2. Présentation de l'organisation des deux agences : Casablanca et Marrakech.
-3. Explication du principe de répartition des données.
-4. Démonstration de la consultation des données des deux agences.
-5. Démonstration d'un virement entre deux agences.
-6. Vérification de la cohérence des données après l'opération.
-
----
-
-**Projet académique — Oracle Database**
-
-*Conception et réalisation d'un système bancaire distribué avec Spring Boot et Oracle Database.*
+1. Présenter le contexte et les deux agences.
+2. Montrer l'architecture des bases Oracle.
+3. Consulter les données inter-agences.
+4. Effectuer un virement Casablanca vers Marrakech.
+5. Vérifier les soldes après la transaction.
