@@ -35,6 +35,8 @@ Dans une organisation bancaire composée de plusieurs agences, les données peuv
 
 Cependant, cette répartition soulève plusieurs défis, notamment lorsqu'une opération implique des données provenant de plusieurs agences.
 
+<img src="./imgs/img.png" alt="">
+
 ### Problématique
 
 **Comment répartir les données bancaires sur plusieurs bases de données Oracle indépendantes, tout en permettant leur consultation à distance et en garantissant la cohérence des opérations bancaires entre les différentes agences ?**
@@ -65,7 +67,7 @@ Le système permet d'effectuer des virements entre des comptes appartenant à de
 Lorsqu'un client souhaite transférer de l'argent d'un compte situé à Casablanca vers un compte situé à Marrakech, l'opération doit prendre en compte les deux bases de données concernées.
 
 L'enjeu est de garantir la cohérence des soldes et la fiabilité de l'opération bancaire.
-
+<img src="./imgs/img_2.png">
 ## 4. Architecture et technologies
 
 Le projet repose sur les technologies suivantes :
@@ -75,6 +77,8 @@ Le projet repose sur les technologies suivantes :
 | Oracle Database | Stockage et gestion des données bancaires |
 | Spring Boot | Développement de l'application backend |
 | Java | Langage de programmation du backend |
+
+<img src="./imgs/img_1.png">
 
 ### Organisation logique
 
