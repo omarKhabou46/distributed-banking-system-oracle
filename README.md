@@ -56,7 +56,7 @@ La solution vise à offrir deux fonctionnalités principales :
 
 Le système permet de consulter les informations bancaires des deux agences, même lorsque les données sont réparties sur des bases de données distinctes.
 
-Cette fonctionnalité permet de dépasser les limites d'une gestion centralisée des informations et de faciliter l'accès aux données à l'échelle du réseau bancaire.
+Cette fonctionnalité permet de dépasser les limites d'une gestion centralisée des informations et de faciliter l'accès aux données.
 
 ### 3.2. Virements entre agences
 
